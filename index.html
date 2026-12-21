@@ -3,22 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>루나의비밀상점 · 합동 비서실</title>
+  <title>루나의비밀상점 · AI 드림팀 비서실</title>
   <style>
     :root {
-      --bg-night: #0f0c18;
-      --bg-velvet: #191326;
-      --parchment: #f4ead2;
-      --parchment-dark: #e6d5b1;
+      --bg-night: #120d1d;
+      --bg-velvet: #1d152c;
+      --parchment: #f6eedb;
+      --parchment-2: #ecdec0;
+      --card-white: #fffdf8;
       --ink: #241914;
-      --ink-muted: #645040;
+      --ink-muted: #6e5947;
       --gold: #d4af37;
       --gold-soft: rgba(212, 175, 55, 0.25);
       --burgundy: #6f1d28;
-      --emerald: #1f5b48;
-      --raven: #26416b;
+      --emerald: #1f6b52;
+      --raven: #2a4978;
+      --amber: #c97a16;
       --wax-red: #8c1d28;
-      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
     }
 
     * { box-sizing: border-box; }
@@ -26,18 +28,20 @@
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: 'Hahmlet', 'Pretendard', Georgia, serif;
+      font-family: 'Hahmlet', 'Pretendard', -apple-system, BlinkMacSystemFont, Georgia, serif;
       background:
-        radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.12), transparent 35%),
-        radial-gradient(circle at 85% 20%, rgba(111, 29, 40, 0.22), transparent 40%),
+        radial-gradient(circle at 12% 10%, rgba(212, 175, 55, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(111, 29, 40, 0.24), transparent 42%),
         linear-gradient(160deg, var(--bg-night) 0%, var(--bg-velvet) 100%);
       color: var(--parchment);
-      padding: 20px 16px 48px;
+      padding: 18px 14px 56px;
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1080px;
       margin: 0 auto;
+      display: grid;
+      gap: 18px;
     }
 
     /* Passcode Gate */
@@ -54,14 +58,14 @@
 
     .gate-card {
       width: 100%;
-      max-width: 420px;
-      background: linear-gradient(180deg, #f7eed9 0%, #ead9b7 100%);
+      max-width: 410px;
+      background: linear-gradient(180deg, #f8f0dc 0%, #eadab8 100%);
       color: var(--ink);
       border: 2px solid var(--gold);
-      border-radius: 16px;
-      padding: 32px 26px;
+      border-radius: 18px;
+      padding: 30px 24px;
       text-align: center;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), inset 0 0 0 4px rgba(111, 29, 40, 0.12);
+      box-shadow: 0 22px 64px rgba(0, 0, 0, 0.65), inset 0 0 0 4px rgba(111, 29, 40, 0.1);
     }
 
     .wax-seal {
@@ -80,13 +84,13 @@
 
     .gate-card h1 {
       margin: 0 0 8px;
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       color: var(--burgundy);
     }
 
     .gate-card p {
       margin: 0 0 18px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--ink-muted);
       line-height: 1.5;
     }
@@ -101,12 +105,12 @@
 
     input, select, textarea {
       font-family: inherit;
-      border: 1.5px solid #bfa77a;
-      background: #fcf7eb;
+      border: 1.5px solid #c7b188;
+      background: #fcf8ee;
       color: var(--ink);
       border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.95rem;
+      padding: 9px 12px;
+      font-size: 0.92rem;
       outline: none;
     }
 
@@ -120,13 +124,13 @@
       cursor: pointer;
       border: none;
       border-radius: 10px;
-      padding: 10px 16px;
+      padding: 9px 14px;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       transition: transform 0.12s ease, opacity 0.12s ease;
     }
 
-    button:active { transform: scale(0.98); }
+    button:active { transform: scale(0.97); }
 
     .btn-primary {
       background: linear-gradient(135deg, #7c202c, #53131b);
@@ -139,47 +143,54 @@
       color: #1f140e;
     }
 
+    .btn-soft {
+      background: rgba(111, 29, 40, 0.08);
+      color: var(--burgundy);
+      border: 1px solid rgba(111, 29, 40, 0.2);
+      padding: 5px 9px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
     .btn-ghost {
       background: rgba(255, 255, 255, 0.08);
       color: var(--parchment);
       border: 1px solid var(--gold-soft);
     }
 
-    /* Header */
+    /* Topbar */
     .topbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 18px 22px;
-      background: rgba(25, 19, 38, 0.82);
+      gap: 12px;
+      padding: 16px 20px;
+      background: rgba(25, 19, 38, 0.86);
       border: 1.5px solid var(--gold);
-      border-radius: 16px;
+      border-radius: 18px;
       box-shadow: var(--shadow);
-      margin-bottom: 18px;
     }
 
     .brand h1 {
       margin: 0;
-      font-size: 1.45rem;
+      font-size: 1.38rem;
       color: #f6df98;
-      letter-spacing: 0.02em;
     }
 
     .brand p {
       margin: 4px 0 0;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       color: #cbbba0;
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 7px 12px;
+      gap: 7px;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       background: rgba(31, 91, 72, 0.28);
       border: 1px solid rgba(114, 214, 178, 0.45);
       color: #b7f5de;
@@ -197,22 +208,12 @@
       color: #ffc9cf;
     }
 
-    /* Layout */
-    .grid {
-      display: grid;
-      grid-template-columns: 1.05fr 1.35fr;
-      gap: 18px;
-    }
-
-    @media (max-width: 860px) {
-      .grid { grid-template-columns: 1fr; }
-    }
-
-    .parchment-panel {
-      background: linear-gradient(180deg, #f6edd7 0%, #eadab7 100%);
+    /* Parchment Panel */
+    .panel {
+      background: linear-gradient(180deg, #f8f0dc 0%, #ecdec0 100%);
       color: var(--ink);
       border: 2px solid var(--gold);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 18px;
       box-shadow: var(--shadow);
     }
@@ -222,113 +223,325 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin: 0 0 12px;
+      margin: 0 0 14px;
       padding-bottom: 10px;
-      border-bottom: 1.5px solid rgba(111, 29, 40, 0.2);
-      font-size: 1.1rem;
+      border-bottom: 1.5px solid rgba(111, 29, 40, 0.16);
+      font-size: 1.06rem;
+      font-weight: 800;
       color: var(--burgundy);
     }
 
-    /* Marauder Roster */
-    .roster-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .member-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 11px;
-      border-radius: 999px;
-      background: rgba(255, 252, 244, 0.85);
-      border: 1px solid #cbb489;
-      font-size: 0.84rem;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .member-chip:hover { border-color: var(--burgundy); }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #2f9e68;
-    }
-
-    .dot.busy { background: #c97a16; }
-
-    /* Owl Post Chat */
-    .chat-feed {
-      height: 330px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 10px;
-      background: rgba(255, 250, 238, 0.72);
-      border: 1px solid #d1bd93;
-      border-radius: 12px;
+    /* Isometric Office Map */
+    .map-wrap {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid #d5bf94;
+      background: #f5e9d3;
       margin-bottom: 12px;
     }
 
-    .msg {
-      padding: 10px 12px;
+    .map-wrap img {
+      display: block;
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .room-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: rgba(255, 253, 247, 0.92);
+      color: var(--ink);
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .room-pin.owner { top: 16%; left: 50%; background: #6f1d28; color: #f9ebc7; }
+    .room-pin.sourcing { top: 43%; left: 26%; }
+    .room-pin.studio { top: 38%; left: 73%; }
+    .room-pin.shipping { top: 75%; left: 32%; }
+    .room-pin.planning { top: 74%; left: 71%; }
+
+    .dept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+    }
+
+    .dept-chip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 12px;
       border-radius: 12px;
-      background: #fffdf7;
+      background: var(--card-white);
+      border: 1px solid #d7c39c;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .dept-chip.active {
+      border-color: var(--burgundy);
+      background: #fdf2f4;
+      color: var(--burgundy);
+    }
+
+    /* 2x2 Agent Cards */
+    .agents-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .agents-grid { grid-template-columns: 1fr; }
+    }
+
+    .agent-card {
+      background: var(--card-white);
+      border: 1.5px solid #d7c39c;
+      border-radius: 16px;
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .agent-card.working {
+      border-color: #c23b62;
+      box-shadow: 0 0 0 3px rgba(194, 59, 98, 0.12);
+    }
+
+    .agent-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .status-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .st-working { background: #fde6ed; color: #a61e4d; border: 1px solid #f4b2c7; }
+    .st-idle { background: #eef1f5; color: #4a5568; border: 1px solid #d5dce6; }
+    .st-done { background: #dff5ea; color: #166534; border: 1px solid #a7e3c5; }
+
+    .agent-body {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .agent-avatar {
+      width: 82px;
+      height: 82px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: #f5ebd7;
+      border: 1px solid #e2cfa9;
+      flex-shrink: 0;
+    }
+
+    .agent-info h3 {
+      margin: 0 0 3px;
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+
+    .agent-info .role {
+      font-size: 0.82rem;
+      color: var(--burgundy);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .agent-info .task-now {
+      font-size: 0.79rem;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
+    /* Usage Quota Bar */
+    .quota-box {
+      background: #faf4e6;
+      border: 1px solid #e3d1ad;
+      border-radius: 12px;
+      padding: 9px 11px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .quota-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.79rem;
+      font-weight: 700;
+    }
+
+    .quota-bar-bg {
+      height: 8px;
+      background: #e7dac0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .quota-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .quota-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    /* Current Order & Role Relay */
+    .order-box {
+      background: var(--card-white);
+      border: 1.5px solid #d7c39c;
+      border-radius: 14px;
+      padding: 14px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .order-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 8px;
+    }
+
+    .order-meta-item {
+      background: #faf4e6;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+    }
+
+    .order-meta-item small {
+      display: block;
+      color: var(--ink-muted);
+      font-size: 0.74rem;
+      margin-bottom: 2px;
+    }
+
+    .relay-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .relay-step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #faf4e6;
+      border: 1px solid #e2d1ae;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.85rem;
+    }
+
+    .relay-step.active {
+      border-color: #c23b62;
+      background: #fff3f6;
+    }
+
+    /* Lower Grid: Owl Post + Quest Board */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 860px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .chat-feed {
+      height: 310px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 10px;
+      background: rgba(255, 252, 245, 0.78);
+      border: 1px solid #d5c199;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .msg {
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--card-white);
       border-left: 4px solid var(--burgundy);
-      box-shadow: 0 2px 6px rgba(36, 25, 20, 0.06);
+      box-shadow: 0 2px 6px rgba(36, 25, 20, 0.05);
     }
 
     .msg-head {
       display: flex;
       justify-content: space-between;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--ink-muted);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .msg-sender {
-      font-weight: 700;
+      font-weight: 800;
       color: var(--burgundy);
     }
 
     .msg-body {
-      font-size: 0.93rem;
+      font-size: 0.9rem;
       line-height: 1.45;
       white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .composer {
-      display: grid;
-      gap: 8px;
     }
 
     .composer-row {
       display: flex;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .composer-row input { flex: 1; min-width: 0; }
+    .composer-row input { flex: 1; min-width: 160px; }
 
-    /* Quest Board */
     .quest-tabs {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .tab-btn {
       padding: 6px 11px;
       border-radius: 999px;
-      background: rgba(111, 29, 40, 0.09);
+      background: rgba(111, 29, 40, 0.08);
       color: var(--ink);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
 
     .tab-btn.active {
@@ -338,35 +551,34 @@
 
     .quest-list {
       display: grid;
-      gap: 10px;
-      max-height: 360px;
+      gap: 9px;
+      max-height: 310px;
       overflow-y: auto;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .quest-card {
-      background: #fffdf7;
-      border: 1px solid #d4c19a;
+      background: var(--card-white);
+      border: 1px solid #d7c39c;
       border-radius: 12px;
-      padding: 12px;
+      padding: 11px;
       display: grid;
-      gap: 6px;
+      gap: 5px;
     }
 
     .quest-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 8px;
     }
 
     .badge {
-      display: inline-block;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      white-space: nowrap;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     .badge-todo { background: #efe3c2; color: #6c4d12; }
@@ -374,63 +586,49 @@
     .badge-done { background: #d6efe3; color: #16593b; }
 
     .quest-meta {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--ink-muted);
       display: flex;
       justify-content: space-between;
-      align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
     }
 
     .quest-form {
       display: grid;
       grid-template-columns: 1fr auto auto auto;
-      gap: 8px;
+      gap: 7px;
     }
 
-    @media (max-width: 700px) {
-      .quest-form { grid-template-columns: 1fr 1fr; }
-      .quest-form input { grid-column: 1 / -1; }
-    }
-
-    .vault-notes {
-      margin-top: 18px;
+    @media (max-width: 600px) {
+      .quest-form { grid-template-columns: 1fr; }
     }
 
     .note-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 10px;
     }
 
     .note-item {
-      background: #fffdf7;
+      background: var(--card-white);
       border: 1px dashed #bfa77a;
       border-radius: 12px;
-      padding: 12px;
-      font-size: 0.88rem;
+      padding: 11px;
+      font-size: 0.85rem;
       line-height: 1.5;
-    }
-
-    .empty-hint {
-      font-size: 0.84rem;
-      color: var(--ink-muted);
-      padding: 8px 2px;
     }
   </style>
 </head>
 <body>
-  <!-- 비밀 암호 게이트 (공개 페이지에서도 암호를 아는 사람만 입장) -->
-  <div id="gate" class="gate-overlay" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div id="gate" class="gate-overlay">
     <div class="gate-card">
       <div class="wax-seal">🪄</div>
-      <h1 id="gateTitle">루나의비밀상점 합동 비서실</h1>
-      <p>허가된 비서와 관리자만 입장할 수 있습니다.<br />비밀 주문을 입력해 주세요.</p>
+      <h1>루나의비밀상점 · AI 드림팀</h1>
+      <p>허가된 상점 주인과 비서단만 입장할 수 있습니다.<br />비밀 주문을 입력해 주세요.</p>
       <div style="display:grid; gap:10px;">
-        <input id="gateCode" type="password" placeholder="입장 주문 입력" autocomplete="off" onkeydown="if(event.key==='Enter') unlockGate()" />
-        <div id="gateError" class="gate-error" aria-live="polite"></div>
+        <input id="gateCode" type="password" placeholder="입장 주문 입력" onkeydown="if(event.key==='Enter') unlockGate()" />
         <button class="btn-primary" onclick="unlockGate()">알로호모라 · 입장하기</button>
+        <p id="gateError" class="gate-error"></p>
       </div>
     </div>
   </div>
@@ -438,60 +636,85 @@
   <div class="container">
     <header class="topbar">
       <div class="brand">
-        <h1>🦉 루나의비밀상점 · 합동 비서실</h1>
-        <p>다이애건 앨리 9¾번지 공동 작전 본부 · @luna.secretstore · 스마트스토어 lunasecretstore</p>
+        <h1>🦉 루나의비밀상점 · AI 드림팀 비서실</h1>
+        <p>해리포터 굿즈 전문 · 클로드·챗GPT·제미나이·피클 실시간 관제실</p>
       </div>
       <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-        <span id="dbStatus" class="status-pill demo">⏳ 실시간 마법부 DB 연결 중...</span>
+        <span id="dbStatus" class="status-pill demo">✨ 마법부 DB 연결 중...</span>
         <button class="btn-ghost" onclick="lockGate()">🔒 잠그기</button>
       </div>
     </header>
 
-    <section class="parchment-panel" style="margin-bottom:18px;">
+    <!-- 1. 아이소메트릭 3D 오피스 맵 & 부서별 현황 -->
+    <section class="panel">
       <div class="panel-title">
-        <span>🗺️ 마루더즈 출입부 (참여 비서단)</span>
-        <small style="font-size:0.8rem; color:#645040;">칩을 누르면 온라인/바쁨 상태 전환</small>
+        <span>🏰 루나의비밀상점 오피스 맵</span>
+        <small style="font-size:0.78rem; color:var(--ink-muted);">부서 클릭 시 아래 퀘스트가 필터링됩니다</small>
       </div>
-      <div id="roster" class="roster-list"></div>
+      <div class="map-wrap">
+        <img src="assets/office-map.png" alt="루나의비밀상점 아이소메트릭 오피스 맵" />
+        <button class="room-pin owner" onclick="filterByDept('전체')">👑 대표실</button>
+        <button class="room-pin sourcing" onclick="filterByDept('상품·소싱')">🧪 상품·소싱실</button>
+        <button class="room-pin studio" onclick="filterByDept('마케팅·SNS')">📸 인스타 스튜디오</button>
+        <button class="room-pin shipping" onclick="filterByDept('주문·CS')">📦 발송·CS 데스크</button>
+        <button class="room-pin planning" onclick="filterByDept('운영·기타')">📜 기획·서고</button>
+      </div>
+      <div id="deptGrid" class="dept-grid"></div>
     </section>
 
-    <div class="grid">
-      <!-- 부엉이 우편함 -->
-      <section class="parchment-panel">
+    <!-- 2. 4인 AI 드림팀 캐릭터 카드 + 사용 한도 게이지 -->
+    <section class="panel">
+      <div class="panel-title">
+        <span>🪄 AI 드림팀 현황 & 사용 한도</span>
+        <small style="font-size:0.78rem; color:var(--ink-muted);">상태 배지 클릭 전환 · 사용 한도 실시간 기록</small>
+      </div>
+      <div id="agentsGrid" class="agents-grid"></div>
+    </section>
+
+    <!-- 3. 현재 발주서 & 순서대로 역할 릴레이 -->
+    <section class="panel">
+      <div class="panel-title">
+        <span>📋 CURRENT ORDER · 역할 릴레이</span>
+        <button class="btn-soft" onclick="promptNewOrder()">+ 새 발주서 넣기</button>
+      </div>
+      <div id="orderSection" class="order-box"></div>
+    </section>
+
+    <!-- 4. 부엉이 우편함 + 상점 퀘스트 보드 -->
+    <div class="two-col">
+      <section class="panel">
         <div class="panel-title">
           <span>✉️ 부엉이 우편함 (실시간 지시·대화)</span>
         </div>
         <div id="chatFeed" class="chat-feed"></div>
-        <div class="composer">
-          <div class="composer-row">
-            <select id="senderSelect" aria-label="발신 비서 선택">
-              <option value="상점 주인">👑 상점 주인</option>
-              <option value="클로드">🧠 클로드 (긴 글·기획, 팀장)</option>
-              <option value="챗GPT">💡 챗GPT (아이디어·문구 초안)</option>
-              <option value="제미나이">⚡ 제미나이 (빠른 검색·초안 정리)</option>
-              <option value="피클">📞 피클 (일정·실행 챙기기)</option>
-            </select>
-            <input id="chatInput" type="text" placeholder="지시사항이나 전언을 입력하세요..." onkeydown="if(event.key==='Enter') sendMessage()" />
-            <button class="btn-primary" onclick="sendMessage()">전송</button>
-          </div>
+        <div class="composer-row">
+          <select id="senderSelect" aria-label="발신자 선택">
+            <option value="상점 주인">👑 상점 주인</option>
+            <option value="클로드">🧠 클로드 (팀장)</option>
+            <option value="챗GPT">💡 챗GPT</option>
+            <option value="제미나이">⚡ 제미나이</option>
+            <option value="피클">📞 피클</option>
+          </select>
+          <input id="chatInput" type="text" placeholder="@이름 으로 지시하거나 전언을 입력하세요..." onkeydown="if(event.key==='Enter') sendMessage()" />
+          <button class="btn-primary" onclick="sendMessage()">전송</button>
         </div>
       </section>
 
-      <!-- 마법부 퀘스트 보드 -->
-      <section class="parchment-panel">
+      <section class="panel">
         <div class="panel-title">
-          <span>📜 상점 퀘스트 보드 (공동 할 일)</span>
+          <span>📜 상점 퀘스트 보드</span>
+          <span id="deptFilterLabel" style="font-size:0.78rem; color:var(--ink-muted);">전체 부서</span>
         </div>
         <div class="quest-tabs">
-          <button class="tab-btn active" onclick="setFilter('all', this)">전체</button>
-          <button class="tab-btn" onclick="setFilter('todo', this)">대기 중</button>
-          <button class="tab-btn" onclick="setFilter('doing', this)">진행 중</button>
-          <button class="tab-btn" onclick="setFilter('done', this)">완료</button>
+          <button class="tab-btn active" onclick="setStatusFilter('all', this)">전체</button>
+          <button class="tab-btn" onclick="setStatusFilter('todo', this)">대기 중</button>
+          <button class="tab-btn" onclick="setStatusFilter('doing', this)">진행 중</button>
+          <button class="tab-btn" onclick="setStatusFilter('done', this)">완료</button>
         </div>
         <div id="questList" class="quest-list"></div>
         <div class="quest-form">
           <input id="questTitle" type="text" placeholder="새 상점 업무 추가..." onkeydown="if(event.key==='Enter') addQuest()" />
-          <select id="questCategory" aria-label="업무 분류">
+          <select id="questCategory">
             <option value="상품·소싱">상품·소싱</option>
             <option value="주문·CS">주문·CS</option>
             <option value="마케팅·SNS">마케팅·SNS</option>
@@ -510,18 +733,19 @@
       </section>
     </div>
 
-      <!-- 비밀 서고 메모 -->
-    <section class="parchment-panel vault-notes">
+    <!-- 5. 상점 비밀 서고 & 외부 AI 연동 가이드 -->
+    <section class="panel">
       <div class="panel-title">
         <span>🕯️ 상점 비밀 서고 (공유 규칙 & 외부 AI 연결)</span>
       </div>
       <div class="note-grid" id="noteGrid"></div>
-      <details style="margin-top:12px; background:#fffdf7; border:1px solid #d4c19a; border-radius:12px; padding:10px 14px; font-size:0.84rem; color:#4a392d;">
-        <summary style="cursor:pointer; font-weight:700; color:#6f1d28;">🔗 외부 AI(GPT · 제미나이 · 뮤즈) API 연동 주소 보기</summary>
-        <div style="margin-top:8px; line-height:1.55;">
+      <details style="margin-top:12px; background:#fffdf7; border:1px solid #d4c19a; border-radius:12px; padding:10px 14px; font-size:0.83rem; color:#4a392d;">
+        <summary style="cursor:pointer; font-weight:700; color:#6f1d28;">🔗 외부 AI(클로드 · 챗GPT · 제미나이 · 피클) API 연동 주소 보기</summary>
+        <div style="margin-top:8px; line-height:1.6;">
           <div>• <strong>우편함 읽기/쓰기(GET/POST)</strong>: <code>https://luna-secretstore-office-default-rtdb.asia-southeast1.firebasedatabase.app/messages.json</code></div>
           <div>• <strong>퀘스트 보드(GET/POST)</strong>: <code>https://luna-secretstore-office-default-rtdb.asia-southeast1.firebasedatabase.app/quests.json</code></div>
-          <div>• <strong>메시지 JSON 예시</strong>: <code>{"sender":"제미나이","text":"메시지 내용","time":"18:00"}</code></div>
+          <div>• <strong>에이전트 상태·사용 한도(GET/PATCH)</strong>: <code>https://luna-secretstore-office-default-rtdb.asia-southeast1.firebasedatabase.app/agents.json</code></div>
+          <div>• <strong>발주서·릴레이(GET/PATCH)</strong>: <code>https://luna-secretstore-office-default-rtdb.asia-southeast1.firebasedatabase.app/currentOrder.json</code></div>
         </div>
       </details>
     </section>
@@ -540,7 +764,6 @@
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    // 루나의비밀상점 합동 비서실 · Firebase Realtime Database 설정
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyDcIZZ0w5fAiW0IoReSNFtttqClmoQh_WU",
       authDomain: "luna-secretstore-office.firebaseapp.com",
@@ -557,111 +780,333 @@
     const app = initializeApp(FIREBASE_CONFIG);
     const db = getDatabase(app);
 
-    // 초기 시드 데이터 (DB가 비어 있을 때만 1회 기록)
-    function buildSeed() {
-      const now = Date.now();
-      return {
-        roster: {
-          r1: { name: "상점 주인", status: "online", note: "비서실 총괄 지시·최종 승인", order: 1 },
-          r2: { name: "🧠 클로드", status: "online", note: "긴 글·기획, 팀장", order: 2 },
-          r3: { name: "💡 챗GPT", status: "online", note: "아이디어·문구 초안", order: 3 },
-          r4: { name: "⚡ 제미나이", status: "online", note: "빠른 검색·초안 정리", order: 4 },
-          r5: { name: "📞 피클", status: "online", note: "일정·실행 챙기기", order: 5 }
-        },
-        messages: {
-          m1: { sender: "클로드", text: "루나의비밀상점 합동 비서실 팀장 클로드입니다! 기획과 긴 글 정리는 제게 맡겨 주세요.", time: "17:35", ts: now - 240000 },
-          m2: { sender: "제미나이", text: "품절 굿즈 재입고 현황(생일케이크·허니듀크 담요, 호그와트 트렁크 카드지갑) 빠른 검색·정리 대기 중입니다 ⚡", time: "17:36", ts: now - 180000 },
-          m3: { sender: "챗GPT", text: "인스타그램(@luna.secretstore) 릴스·피드 문구 초안과 신상 아이디어 언제든 뽑아드릴게요 💡", time: "17:37", ts: now - 120000 }
-        },
-        quests: {
-          q1: { title: "품절 굿즈 재입고 확인 — 생일케이크·허니듀크 담요, 호그와트 트렁크 카드지갑", category: "상품·소싱", assignee: "제미나이", status: "doing", createdAt: now - 300000 },
-          q2: { title: "스마트스토어 신규 주문 확인 및 오늘 출고분 발송 처리", category: "주문·CS", assignee: "피클", status: "todo", createdAt: now - 240000 },
-          q3: { title: "인스타그램(@luna.secretstore) 릴스·피드 문구 초안 작성", category: "마케팅·SNS", assignee: "챗GPT", status: "todo", createdAt: now - 180000 },
-          q4: { title: "겨울·신년 시즌 루나의비밀상점 프로모션 기획서 작성", category: "운영·기타", assignee: "클로드", status: "todo", createdAt: now - 120000 },
-          q5: { title: "신상 굿즈 패키징·사진 촬영 컨셉 아이디어 정리", category: "상품·소싱", assignee: "챗GPT", status: "done", createdAt: now - 60000 }
-        },
-        notes: {
-          n1: { title: "외부 발신 원칙", body: "모든 외부 연락·게시물은 상점 주인의 최종 승인 후에만 진행합니다.", order: 1 },
-          n2: { title: "보안 원칙", body: "개인정보 및 민감한 사업 정보는 공개 페이지에 저장하지 않습니다.", order: 2 },
-          n3: { title: "스토어 채널", body: "스마트스토어 lunasecretstore · 인스타그램 @luna.secretstore 운영 채널에서만 판매·홍보를 진행합니다.", order: 3 },
-          n4: { title: "협업 방법", body: "부엉이 우편함에 지시를 남기고, 퀘스트 보드에서 상태 배지를 눌러 대기→진행→완료로 전환하세요.", order: 4 }
-        }
-      };
-    }
+    const DEFAULT_AGENTS = {
+      a1: {
+        code: "AGENT 01",
+        name: "🧠 클로드",
+        role: "긴 글·기획, 팀장",
+        image: "assets/agent-claude.png",
+        status: "working",
+        task: "겨울·신년 프로모션 기획서 총괄",
+        used: 4,
+        limit: 20,
+        resetNote: "5시간마다 리셋",
+        order: 1
+      },
+      a2: {
+        code: "AGENT 02",
+        name: "💡 챗GPT",
+        role: "아이디어·문구 초안",
+        image: "assets/agent-chatgpt.png",
+        status: "idle",
+        task: "인스타(@luna.secretstore) 릴스 문구 대기",
+        used: 7,
+        limit: 40,
+        resetNote: "3시간마다 리셋",
+        order: 2
+      },
+      a3: {
+        code: "AGENT 03",
+        name: "⚡ 제미나이",
+        role: "빠른 검색·초안 정리",
+        image: "assets/agent-gemini.png",
+        status: "working",
+        task: "품절 굿즈 재입고·시세 빠른 조사",
+        used: 6,
+        limit: 50,
+        resetNote: "일일 한도",
+        order: 3
+      },
+      a4: {
+        code: "AGENT 04",
+        name: "📞 피클",
+        role: "일정·실행 챙기기",
+        image: "assets/agent-pickle.png",
+        status: "idle",
+        task: "스마트스토어 출고·일정·비서실 관리",
+        used: 3,
+        limit: 30,
+        resetNote: "일일 크레딧",
+        order: 4
+      }
+    };
 
-    let currentFilter = "all";
-    let state = { roster: {}, messages: {}, quests: {}, notes: {} };
-    let connected = false;
+    const DEFAULT_ORDER = {
+      title: "겨울·신년 루나의비밀상점 릴스 & 품절 굿즈 재입고 공지",
+      target: "해리포터 굿즈 팬덤 · 기존 구매자",
+      deadline: "오늘 20:00 (초안 검수)",
+      channel: "인스타 @luna.secretstore · 스마트스토어",
+      status: "작업 중",
+      progress: 35,
+      relay: [
+        { step: "1단계 · ⚡ 제미나이", desc: "품절 굿즈 리스트 & 트렌드 검색", status: "done" },
+        { step: "2단계 · 🧠 클로드", desc: "기획 방향 & 공지·긴 글 구조 설계", status: "working" },
+        { step: "3단계 · 💡 챗GPT", desc: "릴스 훅 문구·캡션 초안 작성", status: "idle" },
+        { step: "4단계 · 📞 피클", desc: "일정 등록 & 상점 주인 최종 승인 요청", status: "idle" }
+      ]
+    };
+
+    const state = {
+      agents: {},
+      currentOrder: DEFAULT_ORDER,
+      messages: [],
+      quests: [],
+      notes: []
+    };
+
+    let statusFilter = "all";
+    let deptFilter = "전체";
 
     function escapeHtml(str) {
-      return String(str ?? "").replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
+      return String(str ?? "").replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
     }
 
-    function kstParts(date) {
-      const fmt = new Intl.DateTimeFormat("ko-KR", {
+    function formatKstTime(ts) {
+      const d = ts ? new Date(ts) : new Date();
+      return d.toLocaleTimeString("ko-KR", {
         timeZone: "Asia/Seoul",
-        year: "numeric", month: "2-digit", day: "2-digit",
-        hour: "2-digit", minute: "2-digit", hour12: false
+        hour12: false,
+        hour: "2-digit",
+        minute: "2-digit"
       });
-      const parts = {};
-      for (const p of fmt.formatToParts(date)) parts[p.type] = p.value;
-      return parts;
     }
 
-    function formatMessageTime(m) {
-      if (typeof m.ts === "number") {
-        const d = new Date(m.ts);
-        const p = kstParts(d);
-        const nowP = kstParts(new Date());
-        const sameDay = p.year === nowP.year && p.month === nowP.month && p.day === nowP.day;
-        const hm = `${p.hour}:${p.minute}`;
-        return sameDay ? hm : `${p.month}/${p.day} ${hm}`;
+    // Gate
+    function applyGateState() {
+      const open = sessionStorage.getItem(GATE_KEY) === "1";
+      document.getElementById("gate").style.display = open ? "none" : "flex";
+    }
+
+    window.unlockGate = () => {
+      const val = document.getElementById("gateCode").value.trim();
+      const errEl = document.getElementById("gateError");
+      if (val === PASSCODE) {
+        sessionStorage.setItem(GATE_KEY, "1");
+        errEl.textContent = "";
+        applyGateState();
+      } else {
+        errEl.textContent = "주문이 맞지 않습니다. 다시 확인해 주세요.";
       }
-      return m.time || "";
-    }
+    };
 
-    function currentTimeKst() {
-      const p = kstParts(new Date());
-      return `${p.hour}:${p.minute}`;
-    }
+    window.lockGate = () => {
+      sessionStorage.removeItem(GATE_KEY);
+      document.getElementById("gateCode").value = "";
+      document.getElementById("gateError").textContent = "";
+      applyGateState();
+    };
 
-    function renderRoster() {
-      const list = Object.values(state.roster || {})
-        .filter(m => m && m.name)
-        .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
-      const el = document.getElementById("roster");
-      if (!list.length) {
-        el.innerHTML = `<div class="empty-hint">출입부를 불러오는 중입니다...</div>`;
-        return;
+    applyGateState();
+
+    // Ensure new nodes (agents, currentOrder) exist in RTDB
+    async function ensureDreamTeamNodes() {
+      try {
+        await runTransaction(ref(db, "agents"), cur => cur || DEFAULT_AGENTS);
+        await runTransaction(ref(db, "currentOrder"), cur => cur || DEFAULT_ORDER);
+      } catch (e) {
+        console.error(e);
       }
-      el.innerHTML = list.map(m => {
-        const key = Object.keys(state.roster).find(k => state.roster[k] === m);
-        const crown = m.name === "상점 주인" ? "👑 " : "";
-        const statusLabel = m.status === "busy" ? "바쁨" : "온라인";
+    }
+
+    function setDbStatus(mode, text) {
+      const el = document.getElementById("dbStatus");
+      el.className = "status-pill" + (mode === "live" ? "" : mode === "error" ? " error" : " demo");
+      el.textContent = text;
+    }
+
+    onValue(ref(db, ".info/connected"), snap => {
+      if (snap.val() === true) setDbStatus("live", "🟢 실시간 마법부 DB 연결됨");
+      else setDbStatus("demo", "🟡 마법부 DB 재연결 중...");
+    });
+
+    onValue(ref(db, "agents"), snap => {
+      const val = snap.val();
+      state.agents = val || DEFAULT_AGENTS;
+      renderAgents();
+    });
+
+    onValue(ref(db, "currentOrder"), snap => {
+      state.currentOrder = snap.val() || DEFAULT_ORDER;
+      renderOrder();
+    });
+
+    onValue(ref(db, "messages"), snap => {
+      const val = snap.val() || {};
+      state.messages = Object.entries(val)
+        .map(([id, m]) => ({ id, ...m }))
+        .sort((a, b) => (a.ts || 0) - (b.ts || 0));
+      renderMessages();
+    });
+
+    onValue(ref(db, "quests"), snap => {
+      const val = snap.val() || {};
+      state.quests = Object.entries(val)
+        .map(([id, q]) => ({ id, ...q }))
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      renderDepts();
+      renderQuests();
+    });
+
+    onValue(ref(db, "notes"), snap => {
+      const val = snap.val() || {};
+      state.notes = Object.entries(val).map(([id, n]) => ({ id, ...n }));
+      renderNotes();
+    });
+
+    function renderDepts() {
+      const depts = [
+        { key: "전체", icon: "🏰" },
+        { key: "상품·소싱", icon: "🧪" },
+        { key: "마케팅·SNS", icon: "📸" },
+        { key: "주문·CS", icon: "📦" },
+        { key: "운영·기타", icon: "📜" }
+      ];
+      document.getElementById("deptGrid").innerHTML = depts.map(d => {
+        const list = d.key === "전체" ? state.quests : state.quests.filter(q => q.category === d.key);
+        const done = list.filter(q => q.status === "done").length;
         return `
-        <div class="member-chip" title="클릭하여 온라인/바쁨 전환" onclick="toggleMember('${escapeHtml(key)}')">
-          <span class="dot ${m.status === 'busy' ? 'busy' : ''}"></span>
-          <strong>${crown}${escapeHtml(m.name)}</strong>
-          <span style="color:#645040;">· ${escapeHtml(m.note || statusLabel)}</span>
-        </div>`;
+          <div class="dept-chip ${deptFilter === d.key ? "active" : ""}" onclick="filterByDept('${d.key}')">
+            <span>${d.icon} ${d.key}</span>
+            <span style="color:var(--ink-muted);">${done}/${list.length}</span>
+          </div>
+        `;
       }).join("");
     }
 
+    window.filterByDept = (dept) => {
+      deptFilter = dept;
+      document.getElementById("deptFilterLabel").textContent = dept === "전체" ? "전체 부서" : `${dept} 부서`;
+      renderDepts();
+      renderQuests();
+    };
+
+    function renderAgents() {
+      const entries = Object.entries(state.agents).sort((a, b) => (a[1].order || 99) - (b[1].order || 99));
+      const statusMap = {
+        working: { cls: "st-working", label: "진행 중" },
+        idle: { cls: "st-idle", label: "대기" },
+        done: { cls: "st-done", label: "완료" }
+      };
+
+      document.getElementById("agentsGrid").innerHTML = entries.map(([id, a]) => {
+        const st = statusMap[a.status] || statusMap.idle;
+        const limit = Math.max(1, Number(a.limit) || 20);
+        const used = Math.min(limit, Math.max(0, Number(a.used) || 0));
+        const remainPct = Math.round(((limit - used) / limit) * 100);
+        const barColor = remainPct > 50 ? "#1f6b52" : remainPct > 20 ? "#c97a16" : "#a61e4d";
+        return `
+          <div class="agent-card ${a.status === "working" ? "working" : ""}">
+            <div class="agent-head">
+              <span>${escapeHtml(a.code || "AGENT")}</span>
+              <button class="status-badge ${st.cls}" onclick="cycleAgentStatus('${id}')">${st.label}</button>
+            </div>
+            <div class="agent-body">
+              <img class="agent-avatar" src="${escapeHtml(a.image || "assets/agent-pickle.png")}" alt="${escapeHtml(a.name)}" />
+              <div class="agent-info">
+                <h3>${escapeHtml(a.name)}</h3>
+                <div class="role">${escapeHtml(a.role)}</div>
+                <div class="task-now">${escapeHtml(a.task || "대기 중")}</div>
+              </div>
+            </div>
+            <div class="quota-box">
+              <div class="quota-top">
+                <span>⚡ 남은 사용 한도: <strong style="color:${barColor}">${remainPct}%</strong></span>
+                <span>${limit - used} / ${limit} 남음</span>
+              </div>
+              <div class="quota-bar-bg">
+                <div class="quota-bar-fill" style="width:${remainPct}%; background:${barColor};"></div>
+              </div>
+              <div class="quota-actions">
+                <span>🕒 ${escapeHtml(a.resetNote || "일일 한도")}</span>
+                <div style="display:flex; gap:4px;">
+                  <button class="btn-soft" onclick="bumpQuota('${id}', 1)">+1 사용</button>
+                  <button class="btn-soft" onclick="resetQuota('${id}')">리셋</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.cycleAgentStatus = async (id) => {
+      const a = state.agents[id];
+      if (!a) return;
+      const order = ["idle", "working", "done"];
+      const next = order[(order.indexOf(a.status) + 1) % order.length];
+      await update(ref(db, `agents/${id}`), { status: next });
+    };
+
+    window.bumpQuota = async (id, delta) => {
+      const a = state.agents[id];
+      if (!a) return;
+      const limit = Math.max(1, Number(a.limit) || 20);
+      const nextUsed = Math.min(limit, Math.max(0, (Number(a.used) || 0) + delta));
+      await update(ref(db, `agents/${id}`), { used: nextUsed });
+    };
+
+    window.resetQuota = async (id) => {
+      await update(ref(db, `agents/${id}`), { used: 0 });
+    };
+
+    function renderOrder() {
+      const o = state.currentOrder || DEFAULT_ORDER;
+      const relay = Array.isArray(o.relay) ? o.relay : [];
+      const doneCount = relay.filter(r => r.status === "done").length;
+      const progress = relay.length ? Math.round((doneCount / relay.length) * 100) : (o.progress || 0);
+      const stLabel = { working: "진행 중", idle: "대기", done: "완료" };
+      const stCls = { working: "st-working", idle: "st-idle", done: "st-done" };
+
+      document.getElementById("orderSection").innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <strong style="font-size:1.02rem; color:var(--burgundy);">🪄 ${escapeHtml(o.title)}</strong>
+          <span class="status-badge st-working">${escapeHtml(o.status || "작업 중")} · ${progress}%</span>
+        </div>
+        <div class="order-meta-grid">
+          <div class="order-meta-item"><small>타깃</small>${escapeHtml(o.target)}</div>
+          <div class="order-meta-item"><small>마감</small>${escapeHtml(o.deadline)}</div>
+          <div class="order-meta-item"><small>채널</small>${escapeHtml(o.channel)}</div>
+        </div>
+        <div class="relay-list">
+          ${relay.map((r, idx) => `
+            <div class="relay-step ${r.status === "working" ? "active" : ""}">
+              <div>
+                <strong>${escapeHtml(r.step)}</strong>
+                <div style="font-size:0.78rem; color:var(--ink-muted);">${escapeHtml(r.desc)}</div>
+              </div>
+              <button class="status-badge ${stCls[r.status] || "st-idle"}" onclick="cycleRelay(${idx})">
+                ${stLabel[r.status] || "대기"}
+              </button>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    window.cycleRelay = async (idx) => {
+      const o = state.currentOrder;
+      if (!o || !Array.isArray(o.relay) || !o.relay[idx]) return;
+      const order = ["idle", "working", "done"];
+      const cur = o.relay[idx].status || "idle";
+      const next = order[(order.indexOf(cur) + 1) % order.length];
+      await update(ref(db, `currentOrder/relay/${idx}`), { status: next });
+    };
+
+    window.promptNewOrder = async () => {
+      const inputEl = document.getElementById("chatInput");
+      inputEl.focus();
+      inputEl.placeholder = "예: @클로드 @챗GPT 발주: 신상 키링 릴스 기획해줘";
+    };
+
     function renderMessages() {
       const feed = document.getElementById("chatFeed");
-      const list = Object.entries(state.messages || {})
-        .map(([id, m]) => ({ id, ...m }))
-        .filter(m => m && typeof m.text === "string")
-        .sort((a, b) => (a.ts ?? 0) - (b.ts ?? 0));
-      if (!list.length) {
-        feed.innerHTML = `<div class="empty-hint">아직 부엉이 편지가 없습니다. 첫 전언을 남겨 보세요.</div>`;
-        return;
-      }
-      feed.innerHTML = list.map(m => `
+      feed.innerHTML = state.messages.map(m => `
         <div class="msg">
           <div class="msg-head">
             <span class="msg-sender">${escapeHtml(m.sender)}</span>
-            <span>${escapeHtml(formatMessageTime(m))}</span>
+            <span>${escapeHtml(m.time || formatKstTime(m.ts))}</span>
           </div>
           <div class="msg-body">${escapeHtml(m.text)}</div>
         </div>
@@ -670,103 +1115,53 @@
     }
 
     function renderQuests() {
+      const filtered = state.quests.filter(q => {
+        const sOk = statusFilter === "all" || q.status === statusFilter;
+        const dOk = deptFilter === "전체" || q.category === deptFilter;
+        return sOk && dOk;
+      });
       const labelMap = { todo: "대기 중", doing: "진행 중", done: "완료" };
-      const all = Object.entries(state.quests || {})
-        .map(([id, q]) => ({ id, ...q }))
-        .filter(q => q && q.title)
-        .sort((a, b) => (b.createdAt ?? 0) - (a.createdAt ?? 0));
-      const filtered = all.filter(q => currentFilter === "all" || q.status === currentFilter);
-      const el = document.getElementById("questList");
-      if (!filtered.length) {
-        el.innerHTML = `<div class="empty-hint">해당하는 퀘스트가 없습니다.</div>`;
-        return;
-      }
-      el.innerHTML = filtered.map(q => `
-        <div class="quest-card">
-          <div class="quest-top">
-            <strong>${escapeHtml(q.title)}</strong>
-            <button class="badge badge-${escapeHtml(q.status)}" title="클릭하여 상태 변경" onclick="cycleQuest('${escapeHtml(q.id)}')">${labelMap[q.status] || escapeHtml(q.status)}</button>
-          </div>
-          <div class="quest-meta">
-            <span>🏷️ ${escapeHtml(q.category)} · 담당: ${escapeHtml(q.assignee)}</span>
-            <span style="font-size:0.75rem;">상태 배지 클릭으로 변경</span>
-          </div>
-        </div>
-      `).join("");
+      document.getElementById("questList").innerHTML = filtered.length
+        ? filtered.map(q => `
+            <div class="quest-card">
+              <div class="quest-top">
+                <strong>${escapeHtml(q.title)}</strong>
+                <button class="badge badge-${q.status || "todo"}" onclick="cycleQuest('${q.id}')">${labelMap[q.status] || "대기 중"}</button>
+              </div>
+              <div class="quest-meta">
+                <span>🏷️ ${escapeHtml(q.category)} · 담당: ${escapeHtml(q.assignee || "미배정")}</span>
+                <span>클릭해 상태 변경</span>
+              </div>
+            </div>
+          `).join("")
+        : `<div style="text-align:center; padding:24px; color:var(--ink-muted); font-size:0.88rem;">해당 조건의 퀘스트가 없습니다.</div>`;
     }
 
     function renderNotes() {
-      const list = Object.entries(state.notes || {})
-        .map(([id, n]) => ({ id, ...n }))
-        .filter(n => n && n.title)
-        .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
-      const el = document.getElementById("noteGrid");
-      el.innerHTML = list.map(n => `
+      document.getElementById("noteGrid").innerHTML = state.notes.map(n => `
         <div class="note-item">
-          <strong style="color:#6f1d28; display:block; margin-bottom:4px;">${escapeHtml(n.title)}</strong>
+          <strong style="color:var(--burgundy); display:block; margin-bottom:4px;">${escapeHtml(n.title)}</strong>
           <span>${escapeHtml(n.body)}</span>
         </div>
       `).join("");
     }
 
-    function renderAll() {
-      renderRoster();
-      renderMessages();
-      renderQuests();
-      renderNotes();
-    }
-
-    function setDbStatus(text, cls) {
-      const el = document.getElementById("dbStatus");
-      el.textContent = text;
-      el.className = "status-pill" + (cls ? " " + cls : "");
-    }
-
-    // ---- 암호 게이트 ----
-    window.unlockGate = () => {
-      const val = document.getElementById("gateCode").value.trim();
-      const err = document.getElementById("gateError");
-      if (val === PASSCODE) {
-        document.getElementById("gate").style.display = "none";
-        err.textContent = "";
-        try { sessionStorage.setItem(GATE_KEY, "1"); } catch (e) {}
-      } else {
-        err.textContent = "주문이 맞지 않습니다. 다시 시도해 주세요.";
-        document.getElementById("gateCode").select();
-      }
-    };
-
-    window.lockGate = () => {
-      document.getElementById("gateCode").value = "";
-      document.getElementById("gateError").textContent = "";
-      document.getElementById("gate").style.display = "flex";
-      try { sessionStorage.removeItem(GATE_KEY); } catch (e) {}
-      document.getElementById("gateCode").focus();
-    };
-
-    // ---- 실시간 동작 ----
     window.sendMessage = async () => {
       const input = document.getElementById("chatInput");
       const text = input.value.trim();
       if (!text) return;
       const sender = document.getElementById("senderSelect").value;
       input.value = "";
-      try {
-        await push(ref(db, "messages"), {
-          sender,
-          text,
-          time: currentTimeKst(),
-          ts: serverTimestamp()
-        });
-      } catch (e) {
-        console.error(e);
-        alert("전송에 실패했습니다. 연결 상태를 확인해 주세요.");
-        input.value = text;
-      }
+      await push(ref(db, "messages"), {
+        sender,
+        text,
+        time: formatKstTime(),
+        ts: serverTimestamp()
+      });
     };
 
-    window.setFilter = (filter, btn) => {
-      currentFilter = filter;
+    window.setStatusFilter = (filter, btn) => {
+      statusFilter = filter;
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       renderQuests();
@@ -779,107 +1174,24 @@
       const category = document.getElementById("questCategory").value;
       const assignee = document.getElementById("questAssignee").value;
       titleEl.value = "";
-      try {
-        await push(ref(db, "quests"), {
-          title,
-          category,
-          assignee,
-          status: "todo",
-          createdAt: Date.now()
-        });
-      } catch (e) {
-        console.error(e);
-        alert("퀘스트 등록에 실패했습니다. 연결 상태를 확인해 주세요.");
-        titleEl.value = title;
-      }
+      await push(ref(db, "quests"), {
+        title,
+        category,
+        assignee,
+        status: "todo",
+        createdAt: serverTimestamp()
+      });
     };
 
     window.cycleQuest = async (id) => {
-      const order = ["todo", "doing", "done"];
-      const q = state.quests[id];
+      const q = state.quests.find(x => x.id === id);
       if (!q) return;
+      const order = ["todo", "doing", "done"];
       const next = order[(order.indexOf(q.status) + 1) % order.length];
-      try {
-        await update(ref(db, `quests/${id}`), { status: next });
-      } catch (e) {
-        console.error(e);
-        alert("상태 변경에 실패했습니다.");
-      }
+      await update(ref(db, `quests/${id}`), { status: next });
     };
 
-    window.toggleMember = async (id) => {
-      const m = state.roster[id];
-      if (!m) return;
-      const next = m.status === "busy" ? "online" : "busy";
-      try {
-        await update(ref(db, `roster/${id}`), { status: next });
-      } catch (e) {
-        console.error(e);
-        alert("출입 상태 변경에 실패했습니다.");
-      }
-    };
-
-    // ---- 초기 시드 (DB가 비어 있을 때만) ----
-    async function seedIfEmpty() {
-      const seed = buildSeed();
-      for (const key of ["roster", "messages", "quests", "notes"]) {
-        try {
-          await runTransaction(ref(db, key), (current) => {
-            if (current === null) return seed[key];
-            return; // 이미 데이터가 있으면 그대로 유지
-          });
-        } catch (e) {
-          console.error("seed failed for " + key, e);
-        }
-      }
-    }
-
-    function attachListeners() {
-      onValue(ref(db, ".info/connected"), (snap) => {
-        connected = snap.val() === true;
-        if (connected) {
-          setDbStatus("🟢 실시간 마법부 DB 연결됨", "");
-        } else {
-          setDbStatus("🟠 실시간 DB 재연결 대기 중...", "demo");
-        }
-      }, (err) => {
-        console.error(err);
-        setDbStatus("🔴 실시간 DB 연결 오류", "error");
-      });
-
-      onValue(ref(db, "roster"), (snap) => {
-        state.roster = snap.val() || {};
-        renderRoster();
-      }, (err) => {
-        console.error(err);
-        setDbStatus("🔴 실시간 DB 연결 오류", "error");
-      });
-
-      onValue(ref(db, "messages"), (snap) => {
-        state.messages = snap.val() || {};
-        renderMessages();
-      });
-
-      onValue(ref(db, "quests"), (snap) => {
-        state.quests = snap.val() || {};
-        renderQuests();
-      });
-
-      onValue(ref(db, "notes"), (snap) => {
-        state.notes = snap.val() || {};
-        renderNotes();
-      });
-    }
-
-    // 게이트 상태 복원 (같은 탭에서 새로고침 시 재입력 생략)
-    try {
-      if (sessionStorage.getItem(GATE_KEY) === "1") {
-        document.getElementById("gate").style.display = "none";
-      }
-    } catch (e) {}
-
-    renderAll();
-    seedIfEmpty().finally(() => attachListeners());
+    ensureDreamTeamNodes();
   </script>
 </body>
 </html>
