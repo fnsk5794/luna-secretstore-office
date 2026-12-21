@@ -699,6 +699,7 @@
           <input id="chatInput" type="text" placeholder="@제미나이, @피클 등으로 지시해 보세요..." onkeydown="if(event.key==='Enter') sendMessage()" />
           <button class="btn-primary" onclick="sendMessage()">전송</button>
           <button class="btn-gold" onclick="askGeminiNow()" title="제미나이 자동 응답">⚡ 제미나이 답글</button>
+          <button class="btn-soft" onclick="copyForClaude()" title="현재 발주서·우편함·퀘스트 한 번에 복사">🧠 클로드용 복사</button>
         </div>
       </section>
 
@@ -1212,6 +1213,24 @@
       }
       if (sender !== "챗GPT" && text.includes("@챗GPT")) {
         await callOpenAIReply(text);
+      }
+    };
+
+    window.copyForClaude = async () => {
+      const order = state.currentOrder || DEFAULT_ORDER;
+      const recent = state.messages.slice(-10).map(m => `- [${m.time || ""}] ${m.sender}: ${m.text}`).join("\n");
+      const openQuests = state.quests.filter(q => q.status !== "done").map(q => `- [${q.category}] ${q.title} (담당: ${q.assignee || "미배정"})`).join("\n");
+      const bundle = `[루나의비밀상점 합동 비서실 브리핑]\n\n1. 현재 발주서: ${order.title}\n- 타깃: ${order.target}\n- 마감: ${order.deadline}\n- 채널: ${order.channel}\n\n2. 진행 중인 퀘스트:\n${openQuests || "- 없음"}\n\n3. 최근 부엉이 우편함 대화:\n${recent || "- 없음"}\n\n위 내용을 바탕으로 팀장 클로드의 기획·정리 및 다음 액션을 제안해 주세요.`;
+      try {
+        await navigator.clipboard.writeText(bundle);
+        const btn = document.querySelector('button[onclick="copyForClaude()"]');
+        if (btn) {
+          const prev = btn.textContent;
+          btn.textContent = "✅ 복사됨!";
+          setTimeout(() => { btn.textContent = prev; }, 1800);
+        }
+      } catch {
+        prompt("아래 내용을 복사해 클로드에 붙여넣어 주세요:", bundle);
       }
     };
 
