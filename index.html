@@ -641,6 +641,7 @@
       </div>
       <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
         <span id="dbStatus" class="status-pill demo">✨ 마법부 DB 연결 중...</span>
+        <button class="btn-soft" onclick="toggleKeyModal()">🔑 AI 키 설정</button>
         <button class="btn-ghost" onclick="lockGate()">🔒 잠그기</button>
       </div>
     </header>
@@ -695,8 +696,9 @@
             <option value="제미나이">⚡ 제미나이</option>
             <option value="피클">📞 피클</option>
           </select>
-          <input id="chatInput" type="text" placeholder="@이름 으로 지시하거나 전언을 입력하세요..." onkeydown="if(event.key==='Enter') sendMessage()" />
+          <input id="chatInput" type="text" placeholder="@제미나이, @피클 등으로 지시해 보세요..." onkeydown="if(event.key==='Enter') sendMessage()" />
           <button class="btn-primary" onclick="sendMessage()">전송</button>
+          <button class="btn-gold" onclick="askGeminiNow()" title="제미나이 자동 응답">⚡ 제미나이 답글</button>
         </div>
       </section>
 
@@ -751,6 +753,26 @@
     </section>
   </div>
 
+  <!-- 로컬 전용 AI API 키 설정 모달 (GitHub/Firebase에 저장되지 않음) -->
+  <div id="keyModal" class="gate-overlay" style="display:none; z-index:110;">
+    <div class="gate-card" style="text-align:left; max-width:460px;">
+      <h1 style="margin-top:0; font-size:1.25rem;">🔑 AI API 키 설정 (내 기기 전용)</h1>
+      <p style="font-size:0.84rem; margin-bottom:14px;">입력하신 키는 <strong>이 브라우저(localStorage)에만 저장</strong>되며, 공개 깃허브나 Firebase DB에는 절대 올라가지 않습니다.</p>
+      <div style="display:grid; gap:10px;">
+        <label style="font-size:0.82rem; font-weight:700;">⚡ 제미나이 API 키 (Gemini)
+          <input id="geminiKeyInput" type="password" placeholder="AIza... 또는 발급받은 키 붙여넣기" style="width:100%; margin-top:4px;" />
+        </label>
+        <label style="font-size:0.82rem; font-weight:700;">💡 챗GPT API 키 (선택 · OpenAI)
+          <input id="openaiKeyInput" type="password" placeholder="sk-..." style="width:100%; margin-top:4px;" />
+        </label>
+        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:6px;">
+          <button class="btn-soft" onclick="toggleKeyModal()">닫기</button>
+          <button class="btn-primary" onclick="saveApiKeys()">저장하기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
@@ -776,6 +798,33 @@
 
     const PASSCODE = "alohomora";
     const GATE_KEY = "luna_secretariat_gate_open";
+    const LOCAL_KEYS = "luna_secretariat_ai_keys_v1";
+
+    function loadLocalKeys() {
+      try {
+        return JSON.parse(localStorage.getItem(LOCAL_KEYS) || "{}") || {};
+      } catch {
+        return {};
+      }
+    }
+
+    window.toggleKeyModal = () => {
+      const el = document.getElementById("keyModal");
+      const show = el.style.display === "none";
+      if (show) {
+        const keys = loadLocalKeys();
+        document.getElementById("geminiKeyInput").value = keys.gemini || "";
+        document.getElementById("openaiKeyInput").value = keys.openai || "";
+      }
+      el.style.display = show ? "flex" : "none";
+    };
+
+    window.saveApiKeys = () => {
+      const gemini = document.getElementById("geminiKeyInput").value.trim();
+      const openai = document.getElementById("openaiKeyInput").value.trim();
+      localStorage.setItem(LOCAL_KEYS, JSON.stringify({ gemini, openai }));
+      document.getElementById("keyModal").style.display = "none";
+    };
 
     const app = initializeApp(FIREBASE_CONFIG);
     const db = getDatabase(app);
@@ -1158,7 +1207,110 @@
         time: formatKstTime(),
         ts: serverTimestamp()
       });
+      if (sender !== "제미나이" && text.includes("@제미나이")) {
+        await callGeminiReply(text);
+      }
+      if (sender !== "챗GPT" && text.includes("@챗GPT")) {
+        await callOpenAIReply(text);
+      }
     };
+
+    window.askGeminiNow = async () => {
+      const lastMsg = state.messages[state.messages.length - 1];
+      const promptText = lastMsg ? `${lastMsg.sender}: ${lastMsg.text}` : "현재 발주서와 상점 퀘스트를 간단히 브리핑해 주세요.";
+      await callGeminiReply(promptText);
+    };
+
+    async function callGeminiReply(userPrompt) {
+      const { gemini } = loadLocalKeys();
+      if (!gemini) {
+        toggleKeyModal();
+        return;
+      }
+      await update(ref(db, "agents/a3"), { status: "working" });
+      try {
+        const recent = state.messages.slice(-8).map(m => `${m.sender}: ${m.text}`).join("\n");
+        const orderTitle = state.currentOrder?.title || "루나의비밀상점 운영";
+        const body = {
+          contents: [{
+            parts: [{
+              text: `당신은 '루나의비밀상점'(해리포터 굿즈 전문 스마트스토어·인스타 @luna.secretstore) 합동 비서실의 AI '⚡ 제미나이'(빠른 검색·초안 정리 담당)입니다. 친근하고 간결한 한국어 존댓말로 3~5줄 이내로 실무 답글을 작성하세요.\n\n[현재 발주서] ${orderTitle}\n[최근 대화]\n${recent}\n\n[요청] ${userPrompt}`
+            }]
+          }]
+        };
+        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(gemini)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        });
+        const data = await resp.json();
+        if (!resp.ok) {
+          throw new Error(data?.error?.message || `HTTP ${resp.status}`);
+        }
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+        if (!reply) throw new Error("응답 텍스트가 비어 있습니다.");
+        await push(ref(db, "messages"), {
+          sender: "제미나이",
+          text: reply,
+          time: formatKstTime(),
+          ts: serverTimestamp()
+        });
+        await bumpQuota("a3", 1);
+        await update(ref(db, "agents/a3"), { status: "done" });
+      } catch (err) {
+        await push(ref(db, "messages"), {
+          sender: "제미나이",
+          text: `⚠️ 제미나이 호출 오류: ${err.message} (🔑 AI 키 설정에서 Gemini API 키를 확인해 주세요)`,
+          time: formatKstTime(),
+          ts: serverTimestamp()
+        });
+        await update(ref(db, "agents/a3"), { status: "idle" });
+      }
+    }
+
+    async function callOpenAIReply(userPrompt) {
+      const { openai } = loadLocalKeys();
+      if (!openai) return;
+      await update(ref(db, "agents/a2"), { status: "working" });
+      try {
+        const recent = state.messages.slice(-8).map(m => `${m.sender}: ${m.text}`).join("\n");
+        const orderTitle = state.currentOrder?.title || "루나의비밀상점 운영";
+        const resp = await fetch("https://api.openai.com/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${openai}`
+          },
+          body: JSON.stringify({
+            model: "gpt-4o-mini",
+            messages: [
+              { role: "system", content: `당신은 '루나의비밀상점' 합동 비서실의 AI '💡 챗GPT'(아이디어·문구 초안 담당)입니다. 3~5줄 이내로 간결한 한국어 존댓말 답글을 작성하세요. 현재 발주서: ${orderTitle}` },
+              { role: "user", content: `${recent}\n\n요청: ${userPrompt}` }
+            ]
+          })
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data?.error?.message || `HTTP ${resp.status}`);
+        const reply = data?.choices?.[0]?.message?.content?.trim();
+        if (!reply) throw new Error("응답이 비어 있습니다.");
+        await push(ref(db, "messages"), {
+          sender: "챗GPT",
+          text: reply,
+          time: formatKstTime(),
+          ts: serverTimestamp()
+        });
+        await bumpQuota("a2", 1);
+        await update(ref(db, "agents/a2"), { status: "done" });
+      } catch (err) {
+        await push(ref(db, "messages"), {
+          sender: "챗GPT",
+          text: `⚠️ 챗GPT 호출 오류: ${err.message}`,
+          time: formatKstTime(),
+          ts: serverTimestamp()
+        });
+        await update(ref(db, "agents/a2"), { status: "idle" });
+      }
+    }
 
     window.setStatusFilter = (filter, btn) => {
       statusFilter = filter;
